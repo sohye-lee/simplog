@@ -48,7 +48,7 @@ export function SegmentedControl({
             style={{
               flex: fullWidth ? 1 : 'none',
               height: h,
-              padding: '0 16px',
+              padding: size === 'sm' ? '0 11px' : '0 16px',
               border: 'none',
               borderRadius: 'var(--radius-sm)',
               cursor: 'pointer',

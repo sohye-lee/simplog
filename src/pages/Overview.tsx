@@ -1,9 +1,8 @@
-import { useState } from 'react';
 import { Card } from '../components/Card';
 import { Button } from '../components/Button';
 import { Icon } from '../components/Icon';
 import { SectionHeader, SummaryStrip, CategoryBreakdown, EntryRow, EmptyState } from '../kit/pieces';
-import { ChartsCard } from '../kit/Charts';
+import { SpendTrend } from '../kit/SpendTrend';
 import type { Currency, Entry } from '../lib/types';
 
 interface OverviewPageProps {
@@ -22,19 +21,11 @@ interface OverviewPageProps {
 }
 
 export function OverviewPage({ income, spent, byCategory, bySubcat, categories, allEntries, month, recent, currency, onSeeAll, onDelete, onEdit }: OverviewPageProps) {
-  const [showCharts, setShowCharts] = useState(false);
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       <SummaryStrip income={income} spent={spent} currency={currency} />
 
-      <div style={{ display: 'flex', justifyContent: 'flex-end', margin: '-8px 0' }}>
-        <Button variant="ghost" size="sm" onClick={() => setShowCharts((v) => !v)}
-          leadingIcon={<Icon name="chart" size={15} />}
-          trailingIcon={<span style={{ display: 'inline-flex', transform: showCharts ? 'rotate(90deg)' : 'none', transition: 'transform 150ms' }}><Icon name="chevron-right" size={14} /></span>}>
-          Charts
-        </Button>
-      </div>
-      {showCharts && <ChartsCard allEntries={allEntries} month={month} currency={currency} />}
+      <SpendTrend allEntries={allEntries} month={month} currency={currency} />
 
       <Card padding="md">
         <SectionHeader title="Where it went" right={<span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>{Object.keys(byCategory).length} categories · your order</span>} />

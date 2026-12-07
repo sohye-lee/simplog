@@ -39,7 +39,7 @@ export function SummaryStrip({ income, spent, currency }: { income: number; spen
         {income > 0 && <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>{Math.round((spent / income) * 100)}% of income</span>}
       </div>
       <div style={{ marginTop: 8 }}>
-        <Amount value={spent} size="xl" currency={currency} />
+        <Amount value={spent} size="xl" currency={currency} roll />
       </div>
       <div role="presentation" style={{ height: 8, marginTop: 18, background: 'var(--surface-inset)', borderRadius: 'var(--radius-pill)', overflow: 'hidden' }}>
         <div style={{ height: '100%', width: `${pct}%`, background: spent > income && income > 0 ? 'var(--ink-900)' : 'var(--accent)', borderRadius: 'var(--radius-pill)', transition: 'width 400ms var(--ease-out)' }} />
@@ -47,11 +47,11 @@ export function SummaryStrip({ income, spent, currency }: { income: number; spen
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', marginTop: 16, gap: 12 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0 }}>
           <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>Income</span>
-          <Amount value={income} size="md" currency={currency} />
+          <Amount value={income} size="md" currency={currency} roll />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0, paddingLeft: 12, borderLeft: '1px solid var(--border)' }}>
           <span style={{ fontSize: 'var(--text-xs)', color: 'var(--text-secondary)' }}>Left</span>
-          <Amount value={left} size="md" currency={currency} emphasis={left > 0 ? 'accent' : 'normal'} />
+          <Amount value={left} size="md" currency={currency} emphasis={left > 0 ? 'accent' : 'normal'} roll />
         </div>
       </div>
     </div>

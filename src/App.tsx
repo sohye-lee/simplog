@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from './components/Button';
 import { Icon } from './components/Icon';
 import { CoinLogo } from './components/CoinLogo';
+import { celebrateSave } from './lib/feedback';
 import type { IconName } from './components/Icon';
 import { MonthStepper } from './kit/pieces';
 import { AddSheet } from './kit/AddSheet';
@@ -233,6 +234,7 @@ export default function App() {
     } else {
       addEntry(e, repeat);
     }
+    celebrateSave();
   };
 
   // Renaming a category/subcategory also rewrites the entries and

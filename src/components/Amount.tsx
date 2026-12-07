@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
 import type { Currency } from '../lib/types';
 
@@ -15,6 +16,8 @@ export interface AmountProps {
   signed?: boolean;
   emphasis?: 'normal' | 'muted' | 'accent';
   decimals?: number;
+  /** Digits roll like an odometer when the value changes (headline figures only). */
+  roll?: boolean;
   style?: CSSProperties;
 }
 
@@ -25,6 +28,7 @@ export function Amount({
   signed = false,
   emphasis = 'normal',
   decimals,
+  roll = false,
   style = {},
 }: AmountProps) {
   const sym = CURRENCY_SYMBOL[currency] || '';
@@ -62,7 +66,44 @@ export function Amount({
     }}>
       {sign}
       <span style={{ fontSize: `${s.symScale}em`, color: emphasis === 'accent' ? 'inherit' : 'var(--text-secondary)', marginRight: '0.05em', fontWeight: s.weight }}>{sym}</span>
-      {formatted}
+      {roll ? <Rolling text={formatted} /> : formatted}
     </span>
   );
 }
+
+// ── Odometer ─────────────────────────────────────────────────────
+// A transparent copy of the text sets width, baseline and what screen
+// readers / copy-paste see; the rolling columns are laid over it.
+// Columns are keyed from the right so ones stay ones when the number
+// gains a digit. No animation on first paint — only on change.
+const LH = 1.15; // em; tall enough that Inter digits never clip
+
+function Rolling({ text }: { text: string }) {
+  const [live, setLive] = useState(false);
+  useEffect(() => { const r = requestAnimationFrame(() => setLive(true)); return () => cancelAnimationFrame(r); }, []);
+  const chars = text.split('');
+  return (
+    <span style={{ position: 'relative', display: 'inline-block', lineHeight: LH }}>
+      <span style={{ color: 'transparent' }}>{text}</span>
+      <span aria-hidden="true" style={{ position: 'absolute', inset: 0, display: 'flex', overflow: 'hidden', pointerEvents: 'none', userSelect: 'none' }}>
+        {chars.map((ch, i) => {
+          const k = chars.length - i;
+          if (!/\d/.test(ch)) return <span key={`s${k}`}>{ch}</span>;
+          return (
+            <span key={`d${k}`} style={{ display: 'inline-block', height: `${LH}em` }}>
+              <span style={{
+                display: 'flex', flexDirection: 'column',
+                transform: `translateY(${-Number(ch) * LH}em)`,
+                transition: live ? `transform ${520 + k * 40}ms cubic-bezier(0.2, 0.9, 0.25, 1)` : 'none',
+              }}>
+                {DIGITS.map((d) => <span key={d} style={{ height: `${LH}em` }}>{d}</span>)}
+              </span>
+            </span>
+          );
+        })}
+      </span>
+    </span>
+  );
+}
+const DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+

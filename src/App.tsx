@@ -11,6 +11,8 @@ import { AddSheet } from './kit/AddSheet';
 import { ImportSheet } from './kit/ImportSheet';
 import type { ImportResult } from './kit/ImportSheet';
 import { SignInScreen } from './kit/SignInScreen';
+import { Landing } from './kit/Landing';
+import { Capacitor } from '@capacitor/core';
 import { OverviewPage } from './pages/Overview';
 import { EntriesPage } from './pages/Entries';
 import { ExportPage } from './pages/Export';
@@ -318,7 +320,8 @@ export default function App() {
     return <div style={{ minHeight: '100dvh', background: 'var(--surface-page)' }} />;
   }
   if (auth === 'out') {
-    return <SignInScreen />;
+    // Web visitors get the landing page; the native apps go straight to sign-in.
+    return Capacitor.isNativePlatform() ? <SignInScreen /> : <Landing />;
   }
 
   return (

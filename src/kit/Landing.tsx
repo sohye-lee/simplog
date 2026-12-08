@@ -9,7 +9,7 @@ import { Card } from '../components/Card';
 import { Icon } from '../components/Icon';
 import { AuthForm } from './AuthForm';
 import { celebrateSave } from '../lib/feedback';
-import { DONATE_URL, FREE_UNTIL, PRICE_PER_UPLOAD, PRICE_PLUS_MONTHLY } from '../lib/plans';
+import { DONATE_URL, EARLY_BIRD, EARLY_BIRD_CUTOFF, FREE_UNTIL, PLUS_YEARLY_SAVE, PRICE_PER_UPLOAD, PRICE_PLUS_MONTHLY, PRICE_PLUS_YEARLY } from '../lib/plans';
 import './landing.css';
 
 // ── Live demo: entries get "logged" one by one, the total rolls ─────
@@ -128,6 +128,7 @@ export function Landing() {
             <button className="lp-btn" onClick={open}>Start logging — it's free</button>
             <span className="lp-dim">Web, iPhone & Android</span>
           </div>
+          <p className="lp-early">Join before {EARLY_BIRD_CUTOFF} and get <b>{EARLY_BIRD}</b> when paid plans start.</p>
         </div>
         <DemoPhone />
       </header>
@@ -148,10 +149,14 @@ export function Landing() {
             Everything is free until <b>{FREE_UNTIL}</b>. After that, logging stays free forever —
             only statement uploads, which cost us real AI time, become paid.
           </p>
+          <div className="lp-early-card">
+            <span className="lp-early-badge">Early bird</span>
+            <span>Sign up before <b>{EARLY_BIRD_CUTOFF}</b> and your first <b>3 months of Plus are on us</b>.</span>
+          </div>
           <div className="lp-plans">
             <Plan name="Free" price="$0" unit="forever" items={['Unlimited logging', 'Charts & 3-year trends', 'Sync across devices', 'CSV & Excel export']} />
             <Plan name="Pay as you go" price={PRICE_PER_UPLOAD} unit="per statement upload" items={['Everything in Free', 'Upload a bank or card statement', 'Auto-sorted, ready to review']} />
-            <Plan name="Plus" price={PRICE_PLUS_MONTHLY} unit="per month" featured items={['Everything in Free', 'Unlimited statement uploads', 'Cancel any time']} />
+            <Plan name="Plus" price={PRICE_PLUS_MONTHLY} unit="per month" note={`or ${PRICE_PLUS_YEARLY} a year — save ${PLUS_YEARLY_SAVE}`} featured items={['Everything in Free', 'Unlimited statement uploads', 'Cancel any time']} />
           </div>
           <p className="lp-teal-note">Prices from March 2027 and may change before then. Nothing is charged automatically — you'll choose.</p>
         </div>
@@ -196,12 +201,13 @@ function Feature({ icon, title, body }: { icon: string; title: string; body: str
   );
 }
 
-function Plan({ name, price, unit, items, featured }: { name: string; price: string; unit: string; items: string[]; featured?: boolean }) {
+function Plan({ name, price, unit, note, items, featured }: { name: string; price: string; unit: string; note?: string; items: string[]; featured?: boolean }) {
   return (
     <div className={`lp-plan${featured ? ' lp-plan-featured' : ''}`}>
       {featured && <span className="lp-plan-tag">Best for monthly uploads</span>}
       <div className="lp-plan-name">{name}</div>
       <div className="lp-plan-price">{price}<small> {unit}</small></div>
+      {note && <div className="lp-plan-note">{note}</div>}
       <ul>{items.map((i) => <li key={i}><Icon name="check" size={16} />{i}</li>)}</ul>
     </div>
   );

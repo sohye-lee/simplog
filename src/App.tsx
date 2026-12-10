@@ -14,6 +14,7 @@ import { SignInScreen } from './kit/SignInScreen';
 import { Landing } from './kit/Landing';
 import { Capacitor } from '@capacitor/core';
 import { useTheme } from './lib/theme';
+import { ThemeToggle } from './components/ThemeToggle';
 import { OverviewPage } from './pages/Overview';
 import { EntriesPage } from './pages/Entries';
 import { ExportPage } from './pages/Export';
@@ -334,7 +335,10 @@ export default function App() {
             <Logo />
             <span style={{ fontSize: 'var(--text-lg)', fontWeight: 600, letterSpacing: '-0.02em' }}>SimplyLog</span>
           </div>
-          <NavTabs page={page} onNav={(p) => patch({ page: p })} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <NavTabs page={page} onNav={(p) => patch({ page: p })} />
+            <ThemeToggle theme={st.theme ?? 'system'} onTheme={(theme) => changeSettings({ theme })} />
+          </div>
         </div>
       </header>
 

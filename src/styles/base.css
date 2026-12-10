@@ -108,6 +108,16 @@ button { font-family: inherit; }
   }
 }
 
+/* Light / dark toggle (app header + landing) */
+.sl-theme-toggle {
+  width: 40px; height: 40px; border-radius: 50%; border: none; background: none; cursor: pointer;
+  display: grid; place-items: center; color: var(--text-secondary); flex-shrink: 0;
+  transition: background 150ms, color 150ms;
+}
+.sl-theme-toggle:hover { background: var(--surface-inset); color: var(--text-primary); }
+.sl-theme-toggle > span { display: grid; animation: slSpinIn 360ms var(--ease-out); }
+@keyframes slSpinIn { from { transform: rotate(-90deg) scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+
 /* Entry rows: delete button reveals on hover; always visible on touch */
 .sl-entry-delete { opacity: 0; transition: opacity 120ms; }
 .sl-entry-row:hover .sl-entry-delete,

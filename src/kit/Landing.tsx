@@ -10,7 +10,7 @@ import { Icon } from '../components/Icon';
 import { AuthForm } from './AuthForm';
 import { celebrateSave } from '../lib/feedback';
 import { DONATE_URL, EARLY_BIRD, EARLY_BIRD_CUTOFF, FREE_UNTIL, PACK_SIZE, PRICE_PACK, PRICE_PER_UPLOAD } from '../lib/plans';
-import { resolveTheme } from '../lib/theme';
+import { ThemeToggle } from '../components/ThemeToggle';
 import type { ThemePref } from '../lib/types';
 import './landing.css';
 
@@ -216,13 +216,3 @@ function Plan({ name, price, unit, note, tag, items, featured }: { name: string;
   );
 }
 
-// Light ⇄ dark. Flips from whatever is showing now (incl. "system").
-function ThemeToggle({ theme, onTheme }: { theme: ThemePref; onTheme: (t: ThemePref) => void }) {
-  const dark = resolveTheme(theme) === 'dark';
-  return (
-    <button className="lp-theme" onClick={() => onTheme(dark ? 'light' : 'dark')}
-      aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} title={dark ? 'Light mode' : 'Dark mode'}>
-      <span key={dark ? 'sun' : 'moon'} className="lp-theme-icon"><Icon name={dark ? 'sun' : 'moon'} size={19} /></span>
-    </button>
-  );
-}

@@ -23,14 +23,6 @@
 }
 .lp-link:hover { background: var(--surface-inset); }
 
-.lp-theme {
-  width: 40px; height: 40px; border-radius: 50%; border: none; background: none; cursor: pointer;
-  display: grid; place-items: center; color: var(--text-primary);
-}
-.lp-theme:hover { background: var(--surface-inset); }
-.lp-theme-icon { display: grid; animation: lpSpinIn 360ms var(--ease-out); }
-@keyframes lpSpinIn { from { transform: rotate(-90deg) scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
-
 /* Buttons — black pills, like the app's primary action */
 .lp-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;

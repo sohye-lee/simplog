@@ -13,4 +13,4 @@ export const EARLY_BIRD_CUTOFF = 'March 1, 2027';
 export const EARLY_BIRD_CUTOFF_ISO = '2027-03-01';
 
 // Ko-fi / Buy Me a Coffee page. Empty = button shows "opening soon".
-export const DONATE_URL = '';
+export const DONATE_URL = 'https://ko-fi.com/simplylogapp';

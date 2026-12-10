@@ -8,7 +8,8 @@ import { Icon } from '../components/Icon';
 import { Amount } from '../components/Amount';
 import { SectionHeader } from '../kit/pieces';
 import { SyncCard } from '../kit/SyncCard';
-import type { Currency, RecurringRule } from '../lib/types';
+import type { Currency, RecurringRule, ThemePref } from '../lib/types';
+import { SegmentedControl } from '../components/SegmentedControl';
 import { nextOccurrence } from '../lib/recurring';
 import { todayISO } from '../lib/months';
 
@@ -119,6 +120,8 @@ interface SettingsPageProps {
   subcats: Record<string, string[]>;
   recurring: RecurringRule[];
   onCurrency: (currency: Currency) => void;
+  theme: ThemePref;
+  onTheme: (theme: ThemePref) => void;
   onAddCategory: (cat: string) => void;
   onRenameCategory: (cat: string, next: string) => void;
   onRemoveCategory: (cat: string) => void;
@@ -136,7 +139,7 @@ interface SettingsPageProps {
   onDeleteAccount: () => Promise<string | null>;
 }
 
-export function SettingsPage({ currency, categories, subcats, recurring, onCurrency, onAddCategory, onRenameCategory, onRemoveCategory, onReorderCategories, onAddSub, onRenameSub, onMoveSub, onRemoveSub, onRemoveRecurring, onReset, onBackup, onImport, onSyncNow, onSignOut, onDeleteAccount }: SettingsPageProps) {
+export function SettingsPage({ currency, theme, onTheme, categories, subcats, recurring, onCurrency, onAddCategory, onRenameCategory, onRemoveCategory, onReorderCategories, onAddSub, onRenameSub, onMoveSub, onRemoveSub, onRemoveRecurring, onReset, onBackup, onImport, onSyncNow, onSignOut, onDeleteAccount }: SettingsPageProps) {
   const [newCat, setNewCat] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
   const add = () => { const v = newCat.trim(); if (v && !categories.includes(v)) { onAddCategory(v); setNewCat(''); } };
@@ -175,6 +178,18 @@ export function SettingsPage({ currency, categories, subcats, recurring, onCurre
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
       <SyncCard onSyncNow={onSyncNow} onSignOut={onSignOut} onDeleteAccount={onDeleteAccount} />
+
+      <Card padding="md">
+        <SectionHeader title="Appearance" />
+        <SegmentedControl fullWidth value={theme} onChange={(v) => onTheme(v as ThemePref)} options={[
+          { value: 'system', label: 'System' },
+          { value: 'light', label: 'Light' },
+          { value: 'dark', label: 'Dark' },
+        ]} />
+        <div style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)', marginTop: 10 }}>
+          System follows your device. Your choice syncs to your account.
+        </div>
+      </Card>
 
       <Card padding="md">
         <SectionHeader title="Currency" />

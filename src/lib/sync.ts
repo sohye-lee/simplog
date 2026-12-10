@@ -159,6 +159,7 @@ export async function fullSync(state: AppState): Promise<Partial<AppState> | nul
     const localData = {
       currency: state.currency, categories: state.categories, subcats: state.subcats, catMode: state.catMode,
       recurring: state.recurring, importMappings: state.importMappings, merchantRules: state.merchantRules,
+      theme: state.theme,
     };
     const localNewer = localAt && (!remote || new Date(localAt).getTime() > new Date(remote.updated_at).getTime());
     if (!remote || localNewer) {

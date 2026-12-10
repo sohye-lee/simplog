@@ -9,7 +9,9 @@ import { Card } from '../components/Card';
 import { Icon } from '../components/Icon';
 import { AuthForm } from './AuthForm';
 import { celebrateSave } from '../lib/feedback';
-import { DONATE_URL, EARLY_BIRD, EARLY_BIRD_CUTOFF, FREE_UNTIL, PLUS_YEARLY_SAVE, PRICE_PER_UPLOAD, PRICE_PLUS_MONTHLY, PRICE_PLUS_YEARLY } from '../lib/plans';
+import { DONATE_URL, EARLY_BIRD, EARLY_BIRD_CUTOFF, FREE_UNTIL, PACK_SIZE, PRICE_PACK, PRICE_PER_UPLOAD } from '../lib/plans';
+import { resolveTheme } from '../lib/theme';
+import type { ThemePref } from '../lib/types';
 import './landing.css';
 
 // ── Live demo: entries get "logged" one by one, the total rolls ─────
@@ -99,7 +101,7 @@ function AuthSheet({ onClose }: { onClose: () => void }) {
 }
 
 // ── Page ─────────────────────────────────────────────────────────────
-export function Landing() {
+export function Landing({ theme, onTheme }: { theme: ThemePref; onTheme: (t: ThemePref) => void }) {
   const [authOpen, setAuthOpen] = useState(false);
   const open = () => setAuthOpen(true);
 
@@ -109,6 +111,7 @@ export function Landing() {
         <div className="lp-wrap lp-nav-in">
           <a href="/" className="lp-brand"><CoinLogo size={30} /><span>SimplyLog</span></a>
           <div className="lp-nav-actions">
+            <ThemeToggle theme={theme} onTheme={onTheme} />
             <button className="lp-link" onClick={open}>Log in</button>
             <button className="lp-btn lp-btn-sm" onClick={open}>Get started</button>
           </div>
@@ -118,7 +121,7 @@ export function Landing() {
       {/* Hero */}
       <header className="lp-wrap lp-hero">
         <div className="lp-hero-text">
-          <div className="lp-pill"><span className="lp-dot" />Free through {FREE_UNTIL}</div>
+          <div className="lp-pill"><span className="lp-dot" />Free forever · No ads</div>
           <h1>Where did my money go?<br /><em>Now you'll know.</em></h1>
           <p className="lp-lead">
             SimplyLog is a calm little expense tracker. Log what you spend in a couple of taps,
@@ -128,7 +131,7 @@ export function Landing() {
             <button className="lp-btn" onClick={open}>Start logging — it's free</button>
             <span className="lp-dim">Web, iPhone & Android</span>
           </div>
-          <p className="lp-early">Join before {EARLY_BIRD_CUTOFF} and get <b>{EARLY_BIRD}</b> when paid plans start.</p>
+          <p className="lp-early">Join before {EARLY_BIRD_CUTOFF} and get <b>{EARLY_BIRD}</b>.</p>
         </div>
         <DemoPhone />
       </header>
@@ -144,21 +147,21 @@ export function Landing() {
       {/* Pricing — full-bleed teal, Robinhood-style color block */}
       <section className="lp-teal">
         <div className="lp-wrap">
-          <h2>Free while we're new.</h2>
+          <h2>Free. Really.</h2>
           <p className="lp-teal-lead">
-            Everything is free until <b>{FREE_UNTIL}</b>. After that, logging stays free forever —
-            only statement uploads, which cost us real AI time, become paid.
+            Logging, charts, sync and export are free forever — no ads, no subscription.
+            Only statement uploads cost a little, because each one uses AI. And those are free too until <b>{FREE_UNTIL}</b>.
           </p>
           <div className="lp-early-card">
             <span className="lp-early-badge">Early bird</span>
-            <span>Sign up before <b>{EARLY_BIRD_CUTOFF}</b> and your first <b>3 months of Plus are on us</b>.</span>
+            <span>Sign up before <b>{EARLY_BIRD_CUTOFF}</b> and get <b>{EARLY_BIRD}</b> on us.</span>
           </div>
           <div className="lp-plans">
-            <Plan name="Free" price="$0" unit="forever" items={['Unlimited logging', 'Charts & 3-year trends', 'Sync across devices', 'CSV & Excel export']} />
-            <Plan name="Pay as you go" price={PRICE_PER_UPLOAD} unit="per statement upload" items={['Everything in Free', 'Upload a bank or card statement', 'Auto-sorted, ready to review']} />
-            <Plan name="Plus" price={PRICE_PLUS_MONTHLY} unit="per month" note={`or ${PRICE_PLUS_YEARLY} a year — save ${PLUS_YEARLY_SAVE}`} featured items={['Everything in Free', 'Unlimited statement uploads', 'Cancel any time']} />
+            <Plan name="SimplyLog" price="$0" unit="forever" items={['Unlimited logging', 'Charts & 3-year trends', 'Sync across devices', 'CSV & Excel export', 'No ads, ever']} />
+            <Plan name="Statement uploads" price={PRICE_PER_UPLOAD} unit="per upload" note={`or ${PACK_SIZE} for ${PRICE_PACK}`} tag="No subscription" featured
+              items={['Bank or card CSV, Excel or PDF', 'Sorted by AI — you review first', `Free until ${FREE_UNTIL}`]} />
           </div>
-          <p className="lp-teal-note">Prices from March 2027 and may change before then. Nothing is charged automatically — you'll choose.</p>
+          <p className="lp-teal-note">Upload prices start March 2027 and may change before then. You only pay when you choose to upload.</p>
         </div>
       </section>
 
@@ -201,14 +204,25 @@ function Feature({ icon, title, body }: { icon: string; title: string; body: str
   );
 }
 
-function Plan({ name, price, unit, note, items, featured }: { name: string; price: string; unit: string; note?: string; items: string[]; featured?: boolean }) {
+function Plan({ name, price, unit, note, tag, items, featured }: { name: string; price: string; unit: string; note?: string; tag?: string; items: string[]; featured?: boolean }) {
   return (
     <div className={`lp-plan${featured ? ' lp-plan-featured' : ''}`}>
-      {featured && <span className="lp-plan-tag">Best for monthly uploads</span>}
+      {tag && <span className="lp-plan-tag">{tag}</span>}
       <div className="lp-plan-name">{name}</div>
       <div className="lp-plan-price">{price}<small> {unit}</small></div>
       {note && <div className="lp-plan-note">{note}</div>}
       <ul>{items.map((i) => <li key={i}><Icon name="check" size={16} />{i}</li>)}</ul>
     </div>
+  );
+}
+
+// Light ⇄ dark. Flips from whatever is showing now (incl. "system").
+function ThemeToggle({ theme, onTheme }: { theme: ThemePref; onTheme: (t: ThemePref) => void }) {
+  const dark = resolveTheme(theme) === 'dark';
+  return (
+    <button className="lp-theme" onClick={() => onTheme(dark ? 'light' : 'dark')}
+      aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} title={dark ? 'Light mode' : 'Dark mode'}>
+      <span key={dark ? 'sun' : 'moon'} className="lp-theme-icon"><Icon name={dark ? 'sun' : 'moon'} size={19} /></span>
+    </button>
   );
 }

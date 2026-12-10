@@ -21,6 +21,7 @@ export function defaultState(): AppState {
     importMappings: {},
     merchantRules: {},
     page: 'overview',
+    theme: 'system',
   };
 }
 

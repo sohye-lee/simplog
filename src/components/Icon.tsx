@@ -23,10 +23,13 @@ const PATHS: Record<string, string[]> = {
   'file-down': ['M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z', 'M14 2v5h5', 'M12 12v6', 'm9 15 3 3 3-3'],
   grip: ['M5 9h14', 'M5 15h14'],
   calculator: ['M8 6h8', 'M16 14v4', 'M16 10h.01', 'M12 10h.01', 'M8 10h.01', 'M12 14h.01', 'M8 14h.01', 'M12 18h.01', 'M8 18h.01'],
+  sun: ['M12 2v2', 'M12 20v2', 'm4.93 4.93 1.41 1.41', 'm17.66 17.66 1.41 1.41', 'M2 12h2', 'M20 12h2', 'm6.34 17.66-1.41 1.41', 'm19.07 4.93-1.41 1.41'],
+  moon: ['M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'],
   repeat: ['m17 2 4 4-4 4', 'M3 11v-1a4 4 0 0 1 4-4h14', 'm7 22-4-4 4-4', 'M21 13v1a4 4 0 0 1-4 4H3'],
 };
 const CIRCLES: Record<string, Array<{ cx: number; cy: number; r: number }>> = {
   search: [{ cx: 11, cy: 11, r: 8 }],
+  sun: [{ cx: 12, cy: 12, r: 4 }],
 };
 const RECTS: Record<string, Array<{ x: number; y: number; width: number; height: number; rx: number }>> = {
   calendar: [{ x: 3, y: 4, width: 18, height: 18, rx: 2 }],

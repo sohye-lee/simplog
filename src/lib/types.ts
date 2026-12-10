@@ -63,4 +63,7 @@ export interface AppState {
   importMappings: Record<string, ImportMapping>;   // header signature → mapping
   merchantRules: Record<string, MerchantRule>;     // merchant key → filing
   page: Page;
+  theme?: ThemePref;                     // synced with the account
 }
+
+export type ThemePref = 'system' | 'light' | 'dark';

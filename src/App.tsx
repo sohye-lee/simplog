@@ -13,6 +13,7 @@ import type { ImportResult } from './kit/ImportSheet';
 import { SignInScreen } from './kit/SignInScreen';
 import { Landing } from './kit/Landing';
 import { Capacitor } from '@capacitor/core';
+import { useTheme } from './lib/theme';
 import { OverviewPage } from './pages/Overview';
 import { EntriesPage } from './pages/Entries';
 import { ExportPage } from './pages/Export';
@@ -92,6 +93,7 @@ export default function App() {
   const [editing, setEditing] = useState<Entry | null>(null);
   const [auth, setAuth] = useState<AuthPhase>(supabase ? 'loading' : 'local');
   const { entries, currency, categories, subcats, recurring, page } = st;
+  useTheme(st.theme);
 
   useEffect(() => { saveState(st); }, [st]);
 
@@ -321,7 +323,7 @@ export default function App() {
   }
   if (auth === 'out') {
     // Web visitors get the landing page; the native apps go straight to sign-in.
-    return Capacitor.isNativePlatform() ? <SignInScreen /> : <Landing />;
+    return Capacitor.isNativePlatform() ? <SignInScreen /> : <Landing theme={st.theme ?? 'system'} onTheme={(theme) => patch({ theme })} />;
   }
 
   return (
@@ -361,6 +363,8 @@ export default function App() {
             subcats={subcats}
             recurring={recurring}
             onCurrency={(c) => changeSettings({ currency: c })}
+            theme={st.theme ?? 'system'}
+            onTheme={(theme) => changeSettings({ theme })}
             onAddCategory={(c) => mutateSettings((s) => ({ ...s, categories: [...s.categories, c], subcats: { ...s.subcats, [c]: [] } }))}
             onRenameCategory={renameCategory}
             onRemoveCategory={(c) => mutateSettings((s) => { const sc = { ...s.subcats }; delete sc[c]; return { ...s, categories: s.categories.filter((x) => x !== c), subcats: sc }; })}

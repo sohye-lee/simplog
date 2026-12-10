@@ -141,39 +141,39 @@
   --dur-slow: 260ms;
 }
 
-/* ── Dark mode ─────────────────────────────────────────────── */
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
+/* ── Dark mode ─────────────────────────────────────────────────
+   <html data-theme> is resolved from the user's choice (System / Light /
+   Dark) by lib/theme.ts, and before first paint by index.html. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
 
-    --ink-900: #F4F4F5;
-    --ink-800: #E4E4E7;
-    --ink-700: #D4D4D8;
-    --ink-600: #A1A1AA;
-    --ink-500: #A1A1AA;
-    --ink-400: #71717A;
-    --ink-300: #3F3F46;
-    --ink-200: #2E2E33;
-    --ink-100: #232326;
-    --ink-50:  #1C1C1F;
-    --paper:   #0E0E10;
-    --white:   #18181B;
+  --ink-900: #F4F4F5;
+  --ink-800: #E4E4E7;
+  --ink-700: #D4D4D8;
+  --ink-600: #A1A1AA;
+  --ink-500: #A1A1AA;
+  --ink-400: #71717A;
+  --ink-300: #3F3F46;
+  --ink-200: #2E2E33;
+  --ink-100: #232326;
+  --ink-50:  #1C1C1F;
+  --paper:   #0E0E10;
+  --white:   #18181B;
 
-    --teal-100: #0F2E2A;
-    --teal-300: #1E6F64;
-    --teal-500: #19C2AB;
-    --teal-600: #3CD3BD;
-    --teal-700: #4FD8C3;
+  --teal-100: #0F2E2A;
+  --teal-300: #1E6F64;
+  --teal-500: #19C2AB;
+  --teal-600: #3CD3BD;
+  --teal-700: #4FD8C3;
 
-    --text-inverse:   #18181B;
-    --text-on-action: #18181B;
-    --text-on-accent: #0E0E10;
-    --surface-scrim:  rgba(0, 0, 0, 0.6);
+  --text-inverse:   #18181B;
+  --text-on-action: #18181B;
+  --text-on-accent: #0E0E10;
+  --surface-scrim:  rgba(0, 0, 0, 0.6);
 
-    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
-    --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.5);
-    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
-    --ring-accent: 0 0 0 3px rgba(25, 194, 171, 0.35);
-  }
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+  --ring-accent: 0 0 0 3px rgba(25, 194, 171, 0.35);
 }

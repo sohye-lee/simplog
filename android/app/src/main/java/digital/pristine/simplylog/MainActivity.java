@@ -1,4 +1,4 @@
-package com.sohyelee.simplylog;
+package digital.pristine.simplylog;
 
 import com.getcapacitor.BridgeActivity;
 
